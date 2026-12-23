@@ -10,9 +10,9 @@ import (
 	. "hawx.me/code/lmth/elements"
 )
 
-func Garden(signedIn bool, where string, feeds []gardenjs.Feed) lmth.Node {
+func Garden(signedIn bool, staticHash string, where string, feeds []gardenjs.Feed) lmth.Node {
 	return Html(lmth.Attr{"lang": "en"},
-		pageHead,
+		pageHead(staticHash),
 		Body(lmth.Attr{"class": "no-hero"},
 			Header(lmth.Attr{"class": "full-width h-app"},
 				H1(lmth.Attr{"class": "p-name"},
@@ -57,7 +57,7 @@ func Garden(signedIn bool, where string, feeds []gardenjs.Feed) lmth.Node {
 					}, feeds),
 				),
 			),
-			Script(lmth.Attr{"src": "/public/toggle.js"}),
+			Script(lmth.Attr{"src": "/public/toggle.js?" + staticHash}),
 		),
 	)
 }
@@ -85,7 +85,7 @@ func menu(signedIn bool) lmth.Node {
 }
 
 func ago(t time.Time) string {
-	dur := time.Now().Sub(t)
+	dur := time.Since(t)
 	if dur < time.Minute {
 		return fmt.Sprintf("%vs", math.Ceil(dur.Seconds()))
 	}

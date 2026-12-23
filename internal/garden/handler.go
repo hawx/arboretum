@@ -7,7 +7,7 @@ import (
 	"hawx.me/code/arboretum/internal/page"
 )
 
-func (garden *Garden) Handler(signedIn bool) http.HandlerFunc {
+func (garden *Garden) Handler(signedIn bool, staticHash string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		latest, err := garden.Latest(r.Context())
 		if err != nil {
@@ -16,7 +16,7 @@ func (garden *Garden) Handler(signedIn bool) http.HandlerFunc {
 			return
 		}
 
-		if _, err := page.Garden(signedIn, "garden", latest.Feeds).WriteTo(w); err != nil {
+		if _, err := page.Garden(signedIn, staticHash, "garden", latest.Feeds).WriteTo(w); err != nil {
 			slog.Error("render garden", slog.Any("err", err))
 		}
 	}

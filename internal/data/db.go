@@ -9,8 +9,8 @@ import (
 	"sort"
 	"time"
 
-	// register sqlite3 for database/sql
-	_ "github.com/mattn/go-sqlite3"
+	// register sqlite for database/sql
+	_ "modernc.org/sqlite"
 )
 
 type Feed struct {
@@ -34,7 +34,7 @@ type DB struct {
 }
 
 func Open(path string) (*DB, error) {
-	sqlite, err := sql.Open("sqlite3", path)
+	sqlite, err := sql.Open("sqlite", path)
 	if err != nil {
 		return nil, err
 	}

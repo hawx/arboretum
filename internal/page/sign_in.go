@@ -5,9 +5,9 @@ import (
 	. "hawx.me/code/lmth/elements"
 )
 
-func SignIn() lmth.Node {
+func SignIn(staticHash string) lmth.Node {
 	return Html(lmth.Attr{"lang": "en"},
-		pageHead,
+		pageHead(staticHash),
 		Body(lmth.Attr{},
 			Div(lmth.Attr{"hidden": lmth.AttrSet, "class": "h-app"},
 				H1(lmth.Attr{"class": "p-name"},
